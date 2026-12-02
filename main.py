@@ -84,6 +84,8 @@ def sort_by_score(results):
 
 # performs movie search based on user query terms using exact and fuzzy matching
 def perform_search(query, movies):
+    if not query:
+        return []
     results = []
     query_parts = query.split()
 
