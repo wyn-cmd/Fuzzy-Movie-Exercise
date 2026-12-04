@@ -166,3 +166,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Formats epoch timestamp into ISO8601 string.
+def format_timestamp(ts: float) -> str:
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
