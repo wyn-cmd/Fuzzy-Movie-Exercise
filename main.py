@@ -27,6 +27,15 @@ def load_movies(file_path):
     return movies
 
 
+# The genre field can be missing, empty, a list, or an unjoined string
+def format_genres(genre):
+    if not genre:
+        return "Unknown"
+    if isinstance(genre, str):
+        return genre
+    return ", ".join(genre)
+
+
 # helper to print formatted movie results
 def print_movie_results(results, header="Results"):
     if not results:
@@ -35,7 +44,7 @@ def print_movie_results(results, header="Results"):
 
     print(f"\n{header}:\n")
     for score, movie in results:
-        genre_str = ", ".join(movie["genre"])
+        genre_str = format_genres(movie.get("genre"))
         # a fetched movie keeps the key but stores None when OMDb had no rating
         rating = movie.get("imdb_rating")
         if rating is None:
