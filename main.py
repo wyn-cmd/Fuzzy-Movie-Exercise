@@ -73,6 +73,9 @@ def part_matches(part, movie):
         field, value = part.split(":", 1)
         if value.startswith('"') and value.endswith('"'):
             value = value[1:-1]
+        valid_fields = {"title", "director", "year", "genre"}
+        if field not in valid_fields:
+            raise ValueError(f"Invalid search field '{field}': allowed search fields are {', '.join(sorted(valid_fields))}.")
         return field in movie and str(movie[field]).lower() == value.lower()
     return fuzz.partial_ratio(part.lower(), movie["title"].lower()) >= 70
 
